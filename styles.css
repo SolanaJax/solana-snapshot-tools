@@ -1,0 +1,268 @@
+:root {
+  --bg: #0d0f12;
+  --surface: #171a1f;
+  --border: #262a31;
+  --text: #e9ecf1;
+  --muted: #8b93a1;
+  --accent: #61e3a5;
+  --on-accent: #06110b;
+  --danger: #ff7a7a;
+  --radius: 14px;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+header,
+main,
+footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+header {
+  padding-top: 48px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+
+header p,
+.hint,
+.status {
+  color: var(--muted);
+}
+
+section,
+details {
+  margin-top: 40px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-top: 14px;
+}
+
+.card > a {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.card h3,
+.fields h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.fields .wide {
+  grid-column: 1 / -1;
+}
+
+.fields label.check {
+  flex-direction: row;
+  align-items: center;
+  color: var(--text);
+}
+
+fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+legend {
+  color: var(--muted);
+  padding: 0 6px;
+}
+
+.done {
+  color: var(--accent);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.row,
+.tabs,
+.rule {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+input,
+textarea {
+  flex: 1;
+  min-width: min(260px, 100%);
+}
+
+input[type='checkbox'] {
+  flex: none;
+  min-width: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+input[type='file'] {
+  padding: 8px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+}
+
+form button:first-of-type,
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+td.address {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  word-break: break-all;
+}
+
+.status {
+  overflow-wrap: anywhere;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+footer {
+  margin: 64px auto 40px;
+  color: var(--muted);
+}
+
+a {
+  color: var(--accent);
+}
+
+.tabs {
+  margin-top: 40px;
+}
+
+.tabs button[aria-selected='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tab h3 {
+  margin: 28px 0 10px;
+  font-size: 1rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.rule {
+  align-items: end;
+}
+
+.rule label {
+  flex: 1;
+  min-width: 140px;
+}
+
+.rule input {
+  min-width: 0;
+  width: 100%;
+}
+
+progress {
+  width: 100%;
+  margin: 12px 0;
+  accent-color: var(--accent);
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solana Snapshot Tools</title>
+    <link rel="icon" href="/icon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Solana Snapshot Tools</h1>
+      <p>
+        Get the holders of NFT collections and tokens, then airdrop a token to the list.
+        Everything runs in your browser and your wallet signs.
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Wallet</h2>
+        <div class="row">
+          <select id="cluster" aria-label="Network"></select>
+          <div id="wallets" class="row"></div>
+        </div>
+        <p id="wallet-status" class="status" role="status"></p>
+      </section>
+
+      <nav class="tabs" aria-label="Tools">
+        <button type="button" data-tab="nft">NFT holders</button>
+        <button type="button" data-tab="token">Token holders</button>
+        <button type="button" data-tab="airdrop">Airdrop</button>
+      </nav>
+
+      <section id="tab-nft" class="tab">
+        <h2>NFT holders</h2>
+        <p class="hint">
+          Add a collection, a creator or any NFT from the collection. Add more than one to see
+          who holds NFTs from each.
+        </p>
+        <form id="nft-form" class="row">
+          <input
+            id="nft-address"
+            aria-label="Collection, creator or NFT address"
+            placeholder="Collection, creator or NFT address"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <select id="nft-kind" aria-label="Address type">
+            <option value="auto">Find the type for me</option>
+            <option value="collection">Collection address</option>
+            <option value="creator">Creator address</option>
+          </select>
+          <button>Add</button>
+        </form>
+        <div class="row">
+          <select id="nft-presets" aria-label="Known collections">
+            <option value="">Or pick a known collection (mainnet)</option>
+          </select>
+        </div>
+        <p id="nft-status" class="status" role="status"></p>
+        <div id="nft-sets" class="card" hidden></div>
+        <div id="nft-options" class="fields" hidden>
+          <label>
+            Show
+            <select id="nft-view"></select>
+          </label>
+          <label>
+            Min NFTs per wallet
+            <input id="nft-min" type="number" min="1" value="1">
+          </label>
+          <fieldset class="wide">
+            <legend>Leave out</legend>
+            <label class="check">
+              <input id="nft-programs" type="checkbox" checked>
+              Addresses owned by a program, like marketplace escrows, staking and vaults
+            </label>
+            <label>
+              Other addresses, one per line
+              <textarea id="nft-exclude" rows="2" spellcheck="false"></textarea>
+            </label>
+          </fieldset>
+        </div>
+        <div id="nft-result" hidden></div>
+      </section>
+
+      <section id="tab-token" class="tab" hidden>
+        <h2>Token holders</h2>
+        <p class="hint">
+          Every wallet that holds a token, with its balance. Works with Token-2022.
+        </p>
+        <form id="token-form" class="row">
+          <input
+            id="token-mint"
+            aria-label="Token address"
+            placeholder="Token address (mint)"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button>Load holders</button>
+        </form>
+        <p id="token-status" class="status" role="status"></p>
+        <div id="token-info" class="card" hidden></div>
+        <div id="token-options" class="fields" hidden>
+          <label>
+            Filter by
+            <select id="token-unit">
+              <option value="tokens">Token balance</option>
+              <option value="usd">USD value</option>
+            </select>
+          </label>
+          <label>
+            Min
+            <input id="token-min" inputmode="decimal" placeholder="No minimum">
+          </label>
+          <label>
+            Max
+            <input id="token-max" inputmode="decimal" placeholder="No maximum">
+          </label>
+          <label>
+            Only the biggest holders
+            <input id="token-top" type="number" min="1" placeholder="All holders">
+          </label>
+          <fieldset class="wide">
+            <legend>Leave out</legend>
+            <label class="check">
+              <input id="token-programs" type="checkbox" checked>
+              Addresses owned by a program, like liquidity pools, exchanges' vaults and escrows
+            </label>
+            <label>
+              Other addresses, one per line
+              <textarea id="token-exclude" rows="2" spellcheck="false"></textarea>
+            </label>
+          </fieldset>
+        </div>
+        <div id="token-result" hidden></div>
+      </section>
+
+      <section id="tab-airdrop" class="tab" hidden>
+        <h2>Airdrop</h2>
+        <p class="hint">
+          Send a token from your wallet to a list of wallets. Your wallet asks once for every
+          group of about 80 wallets.
+        </p>
+
+        <div id="drop-setup">
+          <h3>1. Wallets</h3>
+          <div class="fields">
+            <label>
+              Load a list (CSV or JSON)
+              <input id="list-file" type="file" accept=".csv,.json,.txt,text/csv,application/json">
+            </label>
+            <label class="wide">
+              Or paste addresses, one per line. Add an amount after a comma to send exact amounts.
+              <textarea id="list-paste" rows="4" spellcheck="false"></textarea>
+            </label>
+            <div class="wide row">
+              <button id="list-use" type="button">Use pasted list</button>
+            </div>
+          </div>
+          <p id="list-status" class="status" role="status"></p>
+
+          <h3>2. Token</h3>
+          <form id="drop-token-form" class="row">
+            <select id="drop-wallet-tokens" aria-label="Tokens in your wallet" hidden></select>
+            <input
+              id="drop-mint"
+              aria-label="Token address"
+              placeholder="Token address (mint)"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button>Use token</button>
+          </form>
+          <p id="drop-token-status" class="status" role="status"></p>
+
+          <h3>3. Amounts</h3>
+          <form id="drop-form" class="fields">
+            <label>
+              How much
+              <select id="drop-how">
+                <option value="split">Split a total</option>
+                <option value="each">A fixed amount for each</option>
+                <option value="column">Amounts from the list</option>
+              </select>
+            </label>
+            <label id="drop-amount-field">
+              <span id="drop-amount-label">Total to send</span>
+              <input id="drop-amount" inputmode="decimal" autocomplete="off">
+            </label>
+            <label id="drop-weight-field">
+              Weight by
+              <select id="drop-weight"></select>
+            </label>
+            <label id="drop-column-field" hidden>
+              Amount column
+              <select id="drop-column"></select>
+            </label>
+            <fieldset id="drop-rules-field" class="wide">
+              <legend>Bonus rules (optional)</legend>
+              <p class="hint">
+                A wallet that meets every minimum in a rule gets its share multiplied. Rules add
+                up: two rules of 2x give 3x.
+              </p>
+              <div id="drop-rules"></div>
+              <div class="row">
+                <button id="drop-add-rule" type="button">Add a rule</button>
+              </div>
+              <label class="check">
+                <input id="drop-stack" type="checkbox">
+                Count a rule again for each multiple, so holding 3 times the minimum counts 3 times
+              </label>
+            </fieldset>
+            <label class="check wide">
+              <input id="drop-skip-programs" type="checkbox" checked>
+              Skip addresses owned by a program, since tokens sent there are often lost
+            </label>
+            <div class="wide row">
+              <button>Review</button>
+            </div>
+          </form>
+          <div id="drop-review" class="card" hidden></div>
+        </div>
+
+        <div id="job" class="card" hidden>
+          <h3>Airdrop</h3>
+          <div id="job-info"></div>
+          <progress id="job-progress" max="1" value="0"></progress>
+          <div id="job-actions" class="row"></div>
+          <p id="job-status" class="status" role="status"></p>
+        </div>
+      </section>
+
+      <details id="settings">
+        <summary>Settings</summary>
+        <p class="hint">
+          Your key is saved in this browser only. Everything goes through Helius: get a free API
+          key at helius.dev.
+        </p>
+        <form id="helius-form" class="row">
+          <input
+            id="helius-key"
+            aria-label="Helius API key"
+            placeholder="Helius API key"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button>Save</button>
+          <button id="helius-reset" type="button">Reset</button>
+        </form>
+        <p id="helius-current" class="status" role="status"></p>
+      </details>
+    </main>
+
+    <footer>
+      <p>
+        Made by <a href="https://x.com/SolanaJax">Solana Jax</a>.
+        <a href="https://github.com/SolanaJax/solana-snapshot-tools">Source code</a>.
+      </p>
+    </footer>
+  </body>
+</html>
